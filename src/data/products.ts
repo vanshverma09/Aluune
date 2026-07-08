@@ -20,7 +20,18 @@ export interface Product {
   bulkOrderOnly?: boolean;
 }
 
-// Sample Products with Firebase Storage URLs
+import sunscreen1 from '../assets/sunscreen1.jpeg';
+import sunscreen2 from '../assets/sunscreen2.jpeg';
+import sunscreen3 from '../assets/sunscreen3.jpeg';
+import pre from '../assets/pre.png';
+import moisturizer1 from '../assets/Moisturizer.jpeg';
+import moisturizer2 from '../assets/Moisturizer1.png';
+import moisturizer3 from '../assets/Moisturizer2.png';
+import serum1 from '../assets/serum.jpeg';
+import serum2 from '../assets/serum1.png';
+import serum3 from '../assets/serum2.png';
+
+// Sample Products with local assets
 export const products: Product[] = [
   {
     id: 'velvet-sun-shield-spf-50',
@@ -31,13 +42,8 @@ export const products: Product[] = [
     category: 'Sunscreen',
     description: 'Advanced mineral-based sunscreen with lightweight texture and natural matte finish. Protects against UVA and UVB rays while nourishing the skin.',
     shortDescription: 'Advanced mineral-based sunscreen with lightweight texture...',
-    image: 'https://firebasestorage.googleapis.com/v0/b/aluune-web.appspot.com/o/products%2Fsunscreen-main.jpg?alt=media',
-    images: [
-      'https://firebasestorage.googleapis.com/v0/b/aluune-web.appspot.com/o/products%2Fsunscreen-main.jpg?alt=media',
-      'https://firebasestorage.googleapis.com/v0/b/aluune-web.appspot.com/o/products%2Fsunscreen-1.jpg?alt=media',
-      'https://firebasestorage.googleapis.com/v0/b/aluune-web.appspot.com/o/products%2Fsunscreen-2.jpg?alt=media',
-      'https://firebasestorage.googleapis.com/v0/b/aluune-web.appspot.com/o/products%2Fsunscreen-3.jpg?alt=media',
-    ],
+    image: sunscreen1,
+    images: [sunscreen1, sunscreen2, sunscreen3],
     rating: 4.8,
     reviewCount: 324,
     tags: ['sunscreen', 'spf', 'mineral', 'uv-protection'],
@@ -54,8 +60,8 @@ export const products: Product[] = [
     category: 'Bulk Order',
     description: 'Aluune Ritual Strips is a bulk-order skincare format made for modern routines and easy WhatsApp ordering. The 15-piece pack is lightweight, travel-friendly, and designed for convenient everyday use.',
     shortDescription: 'Bulk-order skincare strips in a 15-piece pack.',
-    image: 'https://firebasestorage.googleapis.com/v0/b/aluune-web.appspot.com/o/products%2Fpre.png?alt=media',
-    images: ['https://firebasestorage.googleapis.com/v0/b/aluune-web.appspot.com/o/products%2Fpre.png?alt=media'],
+    image: pre,
+    images: [pre],
     rating: 4.9,
     reviewCount: 18,
     tags: ['bulk order', 'whatsapp order', 'ritual essentials', 'travel-friendly'],
@@ -72,13 +78,8 @@ export const products: Product[] = [
     category: 'Moisturizer',
     description: 'Rich hydrating moisturizer infused with natural ingredients. Deeply moisturizes and nourishes dry to normal skin while maintaining skin barrier.',
     shortDescription: 'Rich hydrating moisturizer infused with natural ingredients...',
-    image: 'https://firebasestorage.googleapis.com/v0/b/aluune-web.appspot.com/o/products%2Fmoisturizer-main.jpg?alt=media',
-    images: [
-      'https://firebasestorage.googleapis.com/v0/b/aluune-web.appspot.com/o/products%2Fmoisturizer-main.jpg?alt=media',
-      'https://firebasestorage.googleapis.com/v0/b/aluune-web.appspot.com/o/products%2Fmoisturizer-1.jpg?alt=media',
-      'https://firebasestorage.googleapis.com/v0/b/aluune-web.appspot.com/o/products%2Fmoisturizer-2.jpg?alt=media',
-      'https://firebasestorage.googleapis.com/v0/b/aluune-web.appspot.com/o/products%2Fmoisturizer-3.jpg?alt=media',
-    ],
+    image: moisturizer1,
+    images: [moisturizer1, moisturizer2, moisturizer3],
     rating: 4.9,
     reviewCount: 512,
     tags: ['moisturizer', 'hydrating', 'natural'],
@@ -94,13 +95,8 @@ export const products: Product[] = [
     category: 'Serum',
     description: 'Lightweight serum enriched with vitamin C and botanical extracts. Brightens complexion, boosts radiance, and improves skin texture.',
     shortDescription: 'Lightweight serum enriched with vitamin C and botanical extracts...',
-    image: 'https://firebasestorage.googleapis.com/v0/b/aluune-web.appspot.com/o/products%2Fserum-main.jpg?alt=media',
-    images: [
-      'https://firebasestorage.googleapis.com/v0/b/aluune-web.appspot.com/o/products%2Fserum-main.jpg?alt=media',
-      'https://firebasestorage.googleapis.com/v0/b/aluune-web.appspot.com/o/products%2Fserum-1.jpg?alt=media',
-      'https://firebasestorage.googleapis.com/v0/b/aluune-web.appspot.com/o/products%2Fserum-2.jpg?alt=media',
-      'https://firebasestorage.googleapis.com/v0/b/aluune-web.appspot.com/o/products%2Fserum-3.jpg?alt=media',
-    ],
+    image: serum1,
+    images: [serum1, serum2, serum3],
     rating: 4.7,
     reviewCount: 198,
     tags: ['serum', 'brightening', 'vitamin-c'],
