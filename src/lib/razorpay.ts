@@ -70,7 +70,7 @@ export async function createRazorpayOrder(
         success: true,
         razorpayOrderId: "",
         amount,
-        keyId: import.meta.env.VITE_RAZORPAY_KEY_ID || "rzp_live_SVre9l5hwAIZwz",
+        keyId: import.meta.env.VITE_RAZORPAY_KEY_ID || "rzp_test_TAwS1QFzI003Qq",
         customerName,
         customerEmail,
         customerPhone,
@@ -94,7 +94,7 @@ export async function createRazorpayOrder(
         razorpayOrderId: "",
         amount,
         // Public key used in PHP; safe to expose on client as key_id
-        keyId: import.meta.env.VITE_RAZORPAY_KEY_ID || "rzp_live_SVre9l5hwAIZwz",
+        keyId: import.meta.env.VITE_RAZORPAY_KEY_ID || "rzp_test_TAwS1QFzI003Qq",
         customerName,
         customerEmail,
         customerPhone,

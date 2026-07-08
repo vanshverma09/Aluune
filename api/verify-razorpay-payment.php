@@ -12,7 +12,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 }
 
 // Your Razorpay API credentials
-define('RAZORPAY_KEY_SECRET', 'YYixdrGLLjWvZVlCmjRc9GLj');
+define('RAZORPAY_KEY_SECRET', 'E0NQL021vEcw4dqOa1Fq8FGh');
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);

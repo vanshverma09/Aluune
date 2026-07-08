@@ -19,8 +19,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 // ── Shiprocket credentials ─────────────────────────────────────────────────
-define('SR_API_KEY',       '5vSf8pXKKtMq2PQg');
-define('SR_SECRET_KEY',    '7arGZTLi8Dipi0AuA2ID2V4FUF3CSt30');
+define('SR_API_KEY',       'vanshverma973@gmail.com');
+define('SR_SECRET_KEY',    'PWnROtRw@vHu068^$EMbcaF$P$VzeDOW');
 define('SR_BASE',          'https://apiv2.shiprocket.in/v1/external');
 define('SR_PICKUP',        'Primary');   // Name of your pickup location in Shiprocket dashboard
 define('SR_HSN',           3304);        // HSN code for skincare / cosmetics

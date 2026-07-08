@@ -17,8 +17,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
     exit;
 }
 
-define('SR_API_KEY2',   '5vSf8pXKKtMq2PQg');
-define('SR_SECRET2',    '7arGZTLi8Dipi0AuA2ID2V4FUF3CSt30');
+define('SR_API_KEY2',   'vanshverma973@gmail.com');
+define('SR_SECRET2',    'PWnROtRw@vHu068^$EMbcaF$P$VzeDOW');
 define('SR_BASE2',      'https://apiv2.shiprocket.in/v1/external');
 
 function sr_post2(string $url, array $data, ?string $token = null): array {

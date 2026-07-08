@@ -8,13 +8,13 @@ import { getStorage } from "firebase/storage";
 // Your web app's Firebase configuration
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: "AIzaSyC6EEw95XvS7ARP1jffJgN0r6_GWAY8VpY",
-  authDomain: "aluune-web.firebaseapp.com",
-  projectId: "aluune-web",
-  storageBucket: "aluune-web.firebasestorage.app",
-  messagingSenderId: "381639551209",
-  appId: "1:381639551209:web:b6bb6d19cb34eeb8096878",
-  measurementId: "G-07JZLW47DB"
+  apiKey: "AIzaSyCnViqEpsAapWi3zx11pAwYBeECZS1KRrc",
+  authDomain: "aluune-56979.firebaseapp.com",
+  projectId: "aluune-56979",
+  storageBucket: "aluune-56979.firebasestorage.app",
+  messagingSenderId: "378670236518",
+  appId: "1:378670236518:web:0565d93b7d3459dc64fea7",
+  measurementId: "G-H54XGTYZ2D"
 };
 
 // Initialize Firebase

@@ -19,8 +19,8 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === '_shiprocket_lib.php') {
 }
 
 // --- Firebase project config (public values, same as the web app) ---
-const FIRESTORE_PROJECT_ID = 'aluune-web';
-const FIREBASE_API_KEY     = 'AIzaSyC6EEw95XvS7ARP1jffJgN0r6_GWAY8VpY';
+const FIRESTORE_PROJECT_ID = 'aluune-56979';
+const FIREBASE_API_KEY     = 'AIzaSyCnViqEpsAapWi3zx11pAwYBeECZS1KRrc';
 const PRODUCTS_COLLECTION  = 'products';
 const VENDOR               = 'Aluune';
 const DEFAULT_LIMIT        = 100;
