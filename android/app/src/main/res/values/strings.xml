@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Aluune Skincare</string>
+    <string name="title_activity_main">Aluune Skincare</string>
+    <string name="package_name">com.aluune.skincare</string>
+    <string name="custom_url_scheme">com.aluune.skincare</string>
+</resources>

@@ -1,0 +1,108 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- Helpers ----------
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Admin = admins/{uid} doc exists (matches your AdminAuthContext)
+    function isAdmin() {
+      return isAuthenticated() &&
+             exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    // Logged-in user ka email match
+    function isUserEmail(email) {
+      return isAuthenticated() && request.auth.token.email == email;
+    }
+
+    // ---------- USERS ----------
+    // Apna hi data padhe/likhe (admin sab). Doosre users ka data leak nahi hoga.
+    match /users/{userEmail} {
+      allow read:  if isUserEmail(userEmail) || isAdmin();
+      allow write: if isUserEmail(userEmail) || isAdmin();
+    }
+
+    // ---------- ORDERS (GUEST CHECKOUT ALLOWED) ----------
+    match /orders/{orderId} {
+      // Admin sab padhe; logged-in user sirf apna order padhe
+      allow read: if isAdmin() ||
+                     (isAuthenticated() && request.auth.token.email == resource.data.userEmail);
+
+      // Koi bhi (guest bhi) order bana sakta hai — bas basic fields valid hon
+      allow create: if request.resource.data.paymentMethod in ['upi', 'card', 'cod'] &&
+                       request.resource.data.total is number &&
+                       request.resource.data.userEmail is string;
+
+      // Payment update: admin full; baaki sirf payment-related fields badal sakte hain
+      // (guest payment flow ke liye). userEmail / total tamper nahi ho sakte.
+      allow update: if isAdmin() || (
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'paymentMethod',
+          'paymentStatus',
+          'razorpayOrderId',
+          'razorpayPaymentId',
+          'razorpaySignature',
+          'updatedAt'
+        ]) &&
+        request.resource.data.userEmail == resource.data.userEmail &&
+        request.resource.data.total == resource.data.total &&
+        request.resource.data.paymentStatus in ['pending', 'paid', 'failed', 'cod_pending', 'partially_paid']
+      );
+
+      allow delete: if isAdmin();
+    }
+
+    // ---------- PRODUCTS ----------
+    match /products/{productId} {
+      allow read:  if true;
+      allow write: if isAdmin();
+    }
+
+    // ---------- REVIEWS (koi bhi review de sake; admin moderate kare) ----------
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create: if request.resource.data.name is string &&
+                       request.resource.data.rating is number &&
+                       request.resource.data.review is string;
+      allow update, delete: if isAdmin();
+    }
+
+    // ---------- WISHLIST ----------
+    match /wishlists/{userEmail} {
+      allow read, write: if isUserEmail(userEmail);
+    }
+
+    // ---------- CART ----------
+    match /carts/{userEmail} {
+      allow read, write: if isUserEmail(userEmail);
+    }
+
+    // ---------- ADMINS ----------
+    match /admins/{userId} {
+      allow read:  if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    // ---------- BLOGS ----------
+    match /blogs/{blogId} {
+      allow read:  if true;
+      allow write: if isAdmin();
+    }
+
+    // ---------- COUPONS ----------
+    // Sab padhe; admin manage kare. Checkout par koi bhi sirf usedCount +1 kar sakta hai.
+    match /coupons/{couponId} {
+      allow read: if true;
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || (
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['usedCount']) &&
+        request.resource.data.usedCount == resource.data.usedCount + 1
+      );
+    }
+
+  }
+}
